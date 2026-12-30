@@ -18,6 +18,7 @@
  */
 
 
+require_once __DIR__ . '/kreawoo_extrafields.lib.php';
 require_once DOL_DOCUMENT_ROOT . '/core/lib/files.lib.php';
 require_once DOL_DOCUMENT_ROOT . '/core/lib/images.lib.php';
 dol_include_once('/kreawoo/class/data/kreawooProduct.class.php');
@@ -930,7 +931,9 @@ function kreawoo_add_extrafields($db, $langs, $extrafields, &$error)
 			$extrafield['param'],
 			$extrafield['alwayseditable'],
 			$extrafield['perms'],
-			$extrafield['list']
+			$extrafield['list'],
+			'', '', '', 'kreawoo@kreawoo',
+			kreawooExtraFieldCondition()
 		);
 		if ($result <= 0) {
 			$error = $efields->error;

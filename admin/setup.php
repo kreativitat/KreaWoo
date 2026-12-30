@@ -171,7 +171,7 @@ if ($action == 'set_options') {
 			// Product data are stored into dedicated table llx_kreawoo_product_site_data.
 			$res = 1;
 			// Order
-			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_online_payment_{$conf->entity}", 'kreawoongWoocommerceOnlinePayment', 'boolean', 1, '', 'commande', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', '1', 'false');
+			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_online_payment_{$conf->entity}", 'kreawoongWoocommerceOnlinePayment', 'boolean', 1, '', 'commande', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', kreawooExtraFieldCondition(), 'false');
 			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_wc_status_{$object->id}_{$conf->entity}", $langs->trans('kreawoongWoocommerceOrderStatus', $object->name), 'select', 2, '', 'commande', 0, 0, '', array('options' => array(
 				"0_checkout-draft" => $langs->trans('kreawoongWoocommerceOrderStatusDraft'),
 				"0_pending" => $langs->trans('kreawoongWoocommerceOrderStatusPending'),
@@ -182,10 +182,10 @@ if ($action == 'set_options') {
 				"3_refunded" => $langs->trans('kreawoongWoocommerceOrderStatusRefunded'),
 				"3_failed" => $langs->trans('kreawoongWoocommerceOrderStatusFailed'),
 				"3_trash" => $langs->trans('kreawoongWoocommerceOrderStatusTrash'),
-			)), 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', '1', 'false');
-			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_wc_link_{$object->id}_{$conf->entity}", $langs->trans('kreawoongWoocommerceOrderLink', $object->name), 'url', 3, '', 'commande', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', '1', 'false');
+			)), 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', kreawooExtraFieldCondition(), 'false');
+			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_wc_link_{$object->id}_{$conf->entity}", $langs->trans('kreawoongWoocommerceOrderLink', $object->name), 'url', 3, '', 'commande', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', kreawooExtraFieldCondition(), 'false');
 			// Third party
-			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_wc_role_{$object->id}_{$conf->entity}", $langs->trans('kreawoongWoocommerceCompanyRole', $object->name), 'varchar', 1, '255', 'societe', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', '1', 'false');
+			if ($res > 0) $res = $extrafields->addExtraField("kreawoo_wc_role_{$object->id}_{$conf->entity}", $langs->trans('kreawoongWoocommerceCompanyRole', $object->name), 'varchar', 1, '255', 'societe', 0, 0, '', null, 0, '0', 1, 0, '', '', 'kreawoo@kreawoo', kreawooExtraFieldCondition(), 'false');
 			if ($res < 0) setEventMessages($extrafields->error, $extrafields->errors, 'errors');
 		}
 

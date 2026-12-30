@@ -1,6 +1,10 @@
 # ChangeLog
 
-## Unreleased
+## [3.7.3] - 2026-12-30
+
+### Fixed
+
+- Show WooCommerce extra fields only in companies where their owning module is active. Existing installations should run the [visibility migration](README.md#upgrade-to-373).
 
 ### Changed
 

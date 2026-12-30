@@ -41,6 +41,23 @@ See [compatibility metadata](.kreativitat_info.json) and the [feature reference]
 4. Grant users the permissions they need to view synchronization, run it or configure sites.
 5. Add a WooCommerce site and enter its HTTPS URL and API credentials in the module setup.
 
+## Upgrade to 3.7.3
+
+Back up the module files and the Dolibarr extra field definitions before upgrading.
+From the installed module directory, preview the changes across all companies,
+then apply them once and repeat the preview to verify zero pending changes.
+
+```sh
+php scripts/migrate_extrafield_visibility.php
+php scripts/migrate_extrafield_visibility.php --apply
+php scripts/migrate_extrafield_visibility.php
+```
+
+This updates only unconditional definitions with matching field names and language
+domains. KreaWoo fields follow KreaWoo activation and legacy ECommerceNG fields
+follow ECommerceNG activation. No reactivation is needed. Stored values, permissions
+and custom conditions are preserved. Review custom conditions separately if present.
+
 ## Configure a store
 
 Work through the site's setup tabs before the first synchronization:

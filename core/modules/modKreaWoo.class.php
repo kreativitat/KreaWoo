@@ -78,7 +78,7 @@ class modKreaWoo extends DolibarrModules
 		$this->editor_email = 'support@kreativitat.com';
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr' or version
-		$this->version = '3.7.2';
+		$this->version = '3.7.3';
 		$this->url_last_version = 'https://raw.githubusercontent.com/kreativitat/kreawoo/main/VERSION';
 		// Key used in llx_const table to save module status enabled/disabled (where MYMODULE is value of property name of module in uppercase)
 		$this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
@@ -536,11 +536,12 @@ WHERE c.rowid IS NOT NULL"];
 			return 0;
 		}
 
+		require_once dirname(__DIR__, 2) . '/lib/kreawoo_extrafields.lib.php';
 		require_once(DOL_DOCUMENT_ROOT . '/core/class/extrafields.class.php');
 		require_once(DOL_DOCUMENT_ROOT . '/product/class/product.class.php');
 		$extrafields = new ExtraFields($this->db);
 		$product_static = new Product($this->db);
-		if (!property_exists($product_static, 'stockable_product')) $res = $extrafields->addExtraField("kreawoo_stockable_product", 'StockableProduct', 'select', 11, '', 'product', 0, 0, '1', array('options' => array(0 => 'StockDisabled', 1 => 'StockEnabled')), 1, '0', 1, 'StockableProductDescription', '', '', 'kreawoo@kreawoo', '1', 'false');
+		if (!property_exists($product_static, 'stockable_product')) $res = $extrafields->addExtraField("kreawoo_stockable_product", 'StockableProduct', 'select', 11, '', 'product', 0, 0, '1', array('options' => array(0 => 'StockDisabled', 1 => 'StockEnabled')), 1, '0', 1, 'StockableProductDescription', '', '', 'kreawoo@kreawoo', kreawooExtraFieldCondition(), 'false');
 
 		// Upgrade site configuration to new setup cards
 		$kreawooSite = new kreawooSite($this->db);

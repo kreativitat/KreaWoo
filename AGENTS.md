@@ -15,6 +15,7 @@ and the original third-party licenses. Never edit Dolibarr core.
 - `python3 -m unittest discover -s tests -p 'test_publication_guard.py'`
 - `python3 scripts/check_publication.py --range=--all`
 - Gitleaks 8.30.1 checks described in [SECURITY.md](SECURITY.md).
+- `php tests/test_extrafield_visibility.php` (requires SQLite3). Keep the [visibility migration](README.md#upgrade-to-373) independent of module activation.
 - Run PHP syntax checks and affected integration checks for runtime changes.
 
 ## Source and data boundaries
